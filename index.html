@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f5c3a" />
+  <title>TriFuse OkraNet | Precision Plant Pathology Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="#diagnose" class="brand" data-view-link="diagnose">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TriFuse OkraNet</div>
+          <div class="brand-sub">Plant Pathology Diagnostics</div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="diagnose">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Diagnostic Studio</span>
+        </button>
+        <button class="nav-btn" data-view="xai">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span>Explainability Lab</span>
+        </button>
+        <button class="nav-btn" data-view="benchmarks">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Model Benchmark</span>
+        </button>
+        <button class="nav-btn" data-view="atlas">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Pathology Atlas</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="statusPill" class="status-pill" title="Browser Inference Engine Status">
+          <span class="status-dot"></span>
+          <span class="status-text" id="statusText">Loading Model</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Color Theme" title="Toggle Color Theme">
+          <svg id="themeIconSun" class="icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Model Loading Progress Bar -->
+    <section id="modelLoaderBar" class="model-loader-bar visible" aria-live="polite">
+      <div class="model-loader-head">
+        <span id="modelLoaderPhase">Initializing Browser Inference Engine</span>
+        <span id="modelLoaderPct" class="mono">0%</span>
+      </div>
+      <div class="model-loader-track">
+        <div id="modelLoaderFill" class="model-loader-fill"></div>
+      </div>
+      <div id="modelLoaderDetail" class="model-loader-sub">Loading TriFuse OkraNet Fold 5 weights directly into browser memory (29.9 MB)</div>
+    </section>
+
+    <!-- Error Banner if model load fails -->
+    <section id="setupBanner" class="setup-banner" role="alert">
+      <div class="setup-banner-icon">
+        <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div>
+        <h4>Browser Engine Initialization Notice</h4>
+        <p id="setupBannerMsg">Unable to load model files. Ensure the <code>model/</code> folder and all 4 weight shards are uploaded to this Static Space.</p>
+      </div>
+    </section>
+
+    <!-- Hero KPI Strip -->
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <h1>Attention Fused Multi Backbone Okra Pathology Engine</h1>
+        <p>Unified MobileNetV3 Large, DenseNet121, and ShuffleNetV2 fusion with adaptive softmax gating, CBAM attention, and on device explainability.</p>
+      </div>
+      <div class="hero-kpis">
+        <div class="kpi-chip">
+          <span class="kpi-label">Test Accuracy</span>
+          <span class="kpi-value mono">92.83%</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-label">Macro F1 Score</span>
+          <span class="kpi-value mono">92.65%</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-label">5 Fold Val Mean</span>
+          <span class="kpi-value mono">92.35%</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-label">Fusion Params</span>
+          <span class="kpi-value mono">327.9K</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: DIAGNOSTIC STUDIO -->
+    <section id="view-diagnose" class="view-section active">
+      <div class="studio-grid">
+        <!-- Left Acquisition & Controls Column -->
+        <div class="studio-left">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </span>
+                <div>
+                  <div class="card-title">Specimen Acquisition</div>
+                  <div class="card-subtitle">Processed privately inside your browser</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp" hidden />
+              <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+
+              <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload okra leaf or fruit image">
+                <div class="dropzone-icon">
+                  <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </div>
+                <h3>Drop specimen photo here</h3>
+                <p>Auto resized to 256 x 256 RGB on desktop or mobile</p>
+              </div>
+
+              <div id="previewBox" class="preview-box">
+                <img id="previewImg" alt="Selected okra specimen" />
+                <div class="preview-badge">
+                  <span id="previewName" class="mono">specimen.jpg</span>
+                  <button id="clearImageBtn" class="preview-clear" type="button">Change</button>
+                </div>
+              </div>
+
+              <div class="upload-actions">
+                <button id="browseBtn" class="btn btn-secondary" type="button">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Browse File</span>
+                </button>
+                <button id="cameraBtn" class="btn btn-secondary" type="button">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Use Camera</span>
+                </button>
+              </div>
+
+              <div class="option-list">
+                <div class="option-row">
+                  <div class="option-text">
+                    <strong>4x Test Time Augmentation</strong>
+                    <span>Averages original and flipped views for higher stability</span>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="optTta" checked />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="option-row">
+                  <div class="option-text">
+                    <strong>Gate Weighted Grad CAM++</strong>
+                    <span>Analytical multi backbone lesion localization heatmap</span>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="optGradcam" checked />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="option-row">
+                  <div class="option-text">
+                    <strong>Active Checkpoint</strong>
+                    <span id="runtimeInfoText">Fold 5 Best Model (93.41% Val Accuracy)</span>
+                  </div>
+                  <span class="mono" style="font-size:0.74rem; font-weight:700; color:var(--primary);">LOCAL</span>
+                </div>
+              </div>
+
+              <button id="analyzeBtn" class="btn btn-primary btn-block" type="button" disabled>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Run Diagnostic Analysis</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Session History -->
+          <div id="historyStrip" class="card history-strip">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <div class="card-title">Recent Session Specimens</div>
+                  <div class="card-subtitle">Tap any record to inspect again</div>
+                </div>
+              </div>
+              <button id="clearHistoryBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+            </div>
+            <div class="card-body">
+              <div id="historyItems" class="history-items"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Diagnostic Results Column -->
+        <div class="studio-right">
+          <!-- Initial Empty State -->
+          <div id="emptyState" class="card empty-state">
+            <div class="empty-icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 18h8"></path><path d="M3 22h18"></path>
+                <path d="M14 22a7 7 0 1 0 0-14h-1"></path>
+                <path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path>
+                <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path>
+              </svg>
+            </div>
+            <h3>Ready for Field and Laboratory Specimen Screening</h3>
+            <p>Upload a clear okra leaf or pod photograph to run hybrid multi backbone classification, per sample adaptive gate telemetry, and Grad CAM++ lesion localization directly on your device.</p>
+            <div class="empty-steps">
+              <div class="empty-step">
+                <span>Step 01</span>
+                <p>Capture via mobile camera or drop an image from desktop storage.</p>
+              </div>
+              <div class="empty-step">
+                <span>Step 02</span>
+                <p>TriFuse OkraNet scores all 6 classes with 4x TTA and backbone gating.</p>
+              </div>
+              <div class="empty-step">
+                <span>Step 03</span>
+                <p>Inspect Grad CAM++ or LIME overlays and review agronomic management.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Panel -->
+          <div id="loaderPanel" class="card loader-panel">
+            <div class="spinner"></div>
+            <h3 id="loaderTitle">Running TriFuse OkraNet Inference</h3>
+            <p id="loaderSubtitle" class="card-subtitle">Computing multi backbone features, adaptive gate weights, and Grad CAM++ on device</p>
+          </div>
+
+          <!-- Results Panel -->
+          <div id="resultPanel" class="result-panel">
+            <div class="diagnosis-hero">
+              <div>
+                <div id="resSeverityBadge" class="severity-badge severity-healthy">Healthy</div>
+                <h2 id="resClassName" class="diagnosis-title">Healthy Leaf</h2>
+                <div id="resAgent" class="diagnosis-agent">No Pathogen Detected</div>
+                <p id="resSummary" style="margin-top:8px; font-size:0.86rem; color:var(--text-secondary); max-width:540px;"></p>
+              </div>
+              <div class="confidence-box">
+                <div class="confidence-label">Confidence</div>
+                <div id="resConfidence" class="confidence-value mono">99.2%</div>
+                <div id="resModeMeta" class="confidence-meta mono">Fold 5 | 4x TTA</div>
+              </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+              <button id="openXaiLabBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>Open Full XAI Lab</span>
+              </button>
+              <button id="downloadHeatmapBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Save Heatmap PNG</span>
+              </button>
+              <button id="downloadJsonBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Export JSON</span>
+              </button>
+              <button id="printReportBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Print Report</span>
+              </button>
+            </div>
+
+            <!-- Probabilities & Backbone Gate Weights -->
+            <div class="metrics-split">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="card-icon">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="card-title">Class Probability Distribution</div>
+                      <div class="card-subtitle">Calibrated 6 class softmax output</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="probList" class="prob-list"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="card-icon">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                        <rect x="9" y="9" width="6" height="6"></rect>
+                        <line x1="9" y1="1" x2="9" y2="4"></line>
+                        <line x1="15" y1="1" x2="15" y2="4"></line>
+                        <line x1="9" y1="20" x2="9" y2="23"></line>
+                        <line x1="15" y1="20" x2="15" y2="23"></line>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="card-title">Adaptive Backbone Gates</div>
+                      <div class="card-subtitle">Live per sample attention weighting</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="gateStackedBar" class="gate-stacked-bar"></div>
+                  <div id="gateLegend" class="gate-legend"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive XAI Inspector -->
+            <div class="card" id="inlineXaiCard">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="card-icon">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <line x1="21.17" y1="8" x2="12" y2="8"></line>
+                      <line x1="3.95" y1="6.06" x2="8.54" y2="14"></line>
+                      <line x1="10.88" y1="21.94" x2="15.46" y2="14"></line>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="card-title">Interactive Visual Explainability</div>
+                    <div class="card-subtitle">Gate weighted Grad CAM++ localization</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="xai-toolbar no-print">
+                  <div class="mode-pills" id="xaiModePills">
+                    <button class="mode-pill active" data-xai-mode="curtain" type="button">Split Curtain</button>
+                    <button class="mode-pill" data-xai-mode="blend" type="button">Overlay Blend</button>
+                    <button class="mode-pill" data-xai-mode="gradcam" type="button">Grad CAM++</button>
+                    <button class="mode-pill" data-xai-mode="original" type="button">Original</button>
+                  </div>
+                  <button id="runLimeInlineBtn" class="btn btn-secondary btn-sm" type="button">Generate LIME Regions</button>
+                </div>
+
+                <div class="xai-stage-wrap">
+                  <div id="curtainStage" class="curtain-stage">
+                    <img id="stageOriginalImg" alt="Original specimen" />
+                    <img id="stageHeatmapImg" class="curtain-top" alt="Grad CAM++ overlay" />
+                    <div id="curtainDivider" class="curtain-divider">
+                      <div class="curtain-handle" aria-hidden="true">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <span id="tagLeft" class="curtain-tag left">Original</span>
+                    <span id="tagRight" class="curtain-tag right">Grad CAM++</span>
+                  </div>
+
+                  <div class="xai-controls">
+                    <div id="opacityControlBox" class="slider-control" style="display:none;">
+                      <label for="opacitySlider">
+                        <span>Heatmap Opacity</span>
+                        <span id="opacityVal" class="mono">65%</span>
+                      </label>
+                      <input type="range" id="opacitySlider" min="0" max="100" value="65" />
+                    </div>
+                    <div class="slider-control" id="curtainControlBox">
+                      <label for="curtainRange">
+                        <span>Comparison Curtain Position</span>
+                        <span id="curtainVal" class="mono">50%</span>
+                      </label>
+                      <input type="range" id="curtainRange" min="0" max="100" value="50" />
+                    </div>
+                    <p class="xai-note">
+                      Warm red and orange regions mark high gradient importance across the spatial feature maps of MobileNetV3 Large, DenseNet121, and ShuffleNetV2, weighted dynamically by the adaptive gate for this specimen.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Symptoms & Field Management Protocol -->
+            <div class="protocol-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="card-icon">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="card-title">Diagnostic Symptoms</div>
+                      <div class="card-subtitle">Visual field indicators</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <ul id="resSymptoms" class="clean-list"></ul>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="card-icon">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="card-title">Agronomic Management</div>
+                      <div class="card-subtitle">Recommended intervention protocol</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <ul id="resManagement" class="clean-list"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXPLAINABILITY LAB -->
+    <section id="view-xai" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </span>
+            <div>
+              <div class="card-title">Side by Side Explainability Laboratory</div>
+              <div class="card-subtitle">Compare Original Specimen, Gate Weighted Grad CAM++, and Log Odds SLIC LIME</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="limeCoalitionsSelect" class="search-input" style="width:auto; padding:7px 10px; font-size:0.8rem;">
+              <option value="24">Fast LIME (24 perturbations)</option>
+              <option value="36" selected>Balanced LIME (36 perturbations)</option>
+              <option value="56">High Precision LIME (56 perturbations)</option>
+            </select>
+            <button id="computeLimeLabBtn" class="btn btn-primary btn-sm" type="button">Compute LIME</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="xai-triptych">
+            <div class="xai-frame">
+              <div class="xai-frame-media" id="labOriginalBox">
+                <div class="xai-frame-placeholder">Analyze a specimen in Diagnostic Studio first to view original input.</div>
+              </div>
+              <div class="xai-frame-cap">
+                <h4>Original Specimen</h4>
+                <p>Normalized 256 x 256 RGB input fed to all three backbones.</p>
+              </div>
+            </div>
+
+            <div class="xai-frame">
+              <div class="xai-frame-media" id="labGradcamBox">
+                <div class="xai-frame-placeholder">Grad CAM++ map will appear automatically after analysis.</div>
+              </div>
+              <div class="xai-frame-cap">
+                <h4>Gate Weighted Grad CAM++</h4>
+                <p>Combines spatial gradients across all three branches weighted by learned gates.</p>
+              </div>
+            </div>
+
+            <div class="xai-frame">
+              <div class="xai-frame-media" id="labLimeBox">
+                <div class="xai-frame-placeholder">Click Compute LIME to highlight statistically significant superpixel regions.</div>
+              </div>
+              <div class="xai-frame-cap">
+                <h4>Log Odds LIME Attribution</h4>
+                <p id="labLimeMeta">Perturbation based superpixel localization with adaptive thresholding.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MODEL BENCHMARK -->
+    <section id="view-benchmarks" class="view-section">
+      <div class="bench-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <div>
+                <div class="card-title">Locked Hold Out Test Benchmark</div>
+                <div class="card-subtitle">6 base CNN models vs Proposed TriFuse OkraNet</div>
+              </div>
+            </div>
+            <select id="benchMetricSelect" class="search-input" style="width:auto; padding:7px 10px; font-size:0.8rem;">
+              <option value="test_accuracy">Locked Test Accuracy</option>
+              <option value="test_f1">Locked Test Macro F1</option>
+              <option value="test_precision">Locked Test Precision</option>
+              <option value="test_recall">Locked Test Recall</option>
+              <option value="val_accuracy">5 Fold Mean Val Accuracy</option>
+              <option value="val_f1">5 Fold Mean Val F1</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div id="benchBars" class="bench-bars"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </span>
+              <div>
+                <div class="card-title">Per Class Backbone Attention Matrix</div>
+                <div class="card-subtitle">Mean learned softmax gate weights on Test Set</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; font-size:0.76rem; font-weight:600;">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="gate-swatch gate-seg-mbv3"></span>MobileNetV3 Large</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="gate-swatch gate-seg-dense"></span>DenseNet121</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="gate-swatch gate-seg-shuf"></span>ShuffleNetV2</span>
+            </div>
+            <div id="gateMatrixList" class="prob-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Comparison Table & 5 Fold Cards -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </span>
+            <div>
+              <div class="card-title">Complete Quantitative Evaluation Table</div>
+              <div class="card-subtitle">Evaluated with 5 Fold Stratified Group CV and 0% Cross Split Leakage</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model Architecture</th>
+                  <th>Test Accuracy</th>
+                  <th>Macro Precision</th>
+                  <th>Macro Recall</th>
+                  <th>Macro F1</th>
+                  <th>5 Fold Val Acc</th>
+                  <th>5 Fold Val F1</th>
+                </tr>
+              </thead>
+              <tbody id="benchTableBody"></tbody>
+            </table>
+          </div>
+          <div id="foldCards" class="fold-cards"></div>
+        </div>
+      </div>
+
+      <!-- Architecture Pipeline Summary -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </span>
+            <div>
+              <div class="card-title">TriFuse OkraNet Architectural Pipeline</div>
+              <div class="card-subtitle">15.74M total parameters with 327.9K trainable fusion and head parameters (2.1%)</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="arch-pipeline">
+            <div class="arch-stage">
+              <span class="arch-step-num">Stage 01</span>
+              <h4>Frozen Triple Backbones</h4>
+              <p>Fold isolated MobileNetV3 Large, DenseNet121, and ShuffleNetV2 2.0x extract complementary 8x8 feature maps.</p>
+            </div>
+            <div class="arch-stage">
+              <span class="arch-step-num">Stage 02</span>
+              <h4>Normalized Projection</h4>
+              <p>LayerNormalization, train only GaussianNoise (0.10), and 1x1 projection harmonize each branch to 64 channels.</p>
+            </div>
+            <div class="arch-stage">
+              <span class="arch-step-num">Stage 03</span>
+              <h4>Gated CBAM Fusion</h4>
+              <p>Per sample softmax branch gating scales each backbone before 128 channel fusion and residual channel plus spatial CBAM.</p>
+            </div>
+            <div class="arch-stage">
+              <span class="arch-step-num">Stage 04</span>
+              <h4>Dual Pooling Head</h4>
+              <p>Concatenated GAP and learnable GeM pooling feed a regularized 96 unit GELU classifier producing 6 class probabilities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PATHOLOGY ATLAS -->
+    <section id="view-atlas" class="view-section">
+      <div class="atlas-toolbar">
+        <div class="mode-pills" id="atlasFilterPills">
+          <button class="mode-pill active" data-severity="all" type="button">All Classes (6)</button>
+          <button class="mode-pill" data-severity="high" type="button">High Risk</button>
+          <button class="mode-pill" data-severity="moderate" type="button">Moderate Risk</button>
+          <button class="mode-pill" data-severity="healthy" type="button">Healthy</button>
+        </div>
+        <input type="search" id="atlasSearch" class="search-input" placeholder="Search disease, pathogen, or symptom" />
+      </div>
+      <div id="atlasGrid" class="atlas-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>TriFuse OkraNet Diagnostic Platform | 6 Class Abelmoschus esculentus Pathology Classification</div>
+    <div>On Device WebGL Multi Backbone CNN with Gate Weighted Grad CAM++ and SLIC LIME</div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mobile-nav-btn active" data-view="diagnose">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span>Diagnose</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="xai">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+      <span>XAI Lab</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="benchmarks">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"></line>
+        <line x1="12" y1="20" x2="12" y2="4"></line>
+        <line x1="6" y1="20" x2="6" y2="14"></line>
+      </svg>
+      <span>Metrics</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="atlas">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+      </svg>
+      <span>Atlas</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- TensorFlow.js CDN with automatic fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js';document.head.appendChild(s);"></script>
+  <script src="./knowledge_base.js"></script>
+  <script src="./tfjs_engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
