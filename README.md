@@ -1,0 +1,2 @@
+# A-Reliable-and-Advanced-Deep-Learning-Framework-for-Okra-Diseases-Classification.
+Automated transfer learning framework to classify 6 okra leaf conditions (Healthy, Yellow Vein Mosaic, Leaf Curl, Leaf Spot, Fruit Rot, Insect-eaten) from 4,267 RGB images. Uses Stratified K-Fold CV &amp; training-only augmentation, benchmarking models on accuracy, ROC-AUC, inference speed, and size for real-world farming.
